@@ -1,0 +1,286 @@
+{
+  "_comment": "Universal tile mapping: per-game integer tile IDs → unified category index.",
+  "_categories": {
+    "0": "empty",
+    "1": "wall",
+    "2": "interactive",
+    "3": "hazard",
+    "4": "collectable"
+  },
+  "_category_colors_rgb": {
+    "0": [160, 140, 120],
+    "1": [ 80,  80,  80],
+    "2": [  0, 200,   0],
+    "3": [220,  50,  50],
+    "4": [200, 200,  20]
+  },
+  "_category_tile_images": {
+    "_comment": "category index → filename in envs/probs/tile_ims/. Used by MultigameProblem.init_graphics().",
+    "border": "solid.png",
+    "0": "empty.png",
+    "1": "solid.png",
+    "2": "player.png",
+    "3": "bat.png",
+    "4": "key.png"
+  },
+  "zelda": {
+    "_tile_names": {
+      "0": "EMPTY",
+      "1": "WALL",
+      "2": "FLOOR",
+      "3": "DOOR",
+      "4": "BLOCK",
+      "5": "START",
+      "6": "MOB",
+      "7": "OBJECT",
+      "8": "FLOOD",
+      "99": "UNKNOWN"
+    },
+    "_tile_images": {
+      "0": "wall.png",
+      "1": "floor.png",
+      "2": "wall.png",
+      "3": "zelda_interact.png",
+      "4": "zelda_hazard.png",
+      "5": "zelda_collectable.png",
+      "6": "monster.png",
+      "7": "element.png",
+      "8": "wall.png",
+      "99": "void.png"
+    },
+    "mapping": {
+      "0":  1,
+      "1":  1,
+      "2":  0,
+      "3":  2,
+      "4":  2,
+      "5":  2,
+      "6":  3,
+      "7":  4,
+      "8":  1,
+      "99": 0
+    }
+  },
+  "mario": {
+    "_tile_names": {
+      "0": "EMPTY",
+      "1": "GROUND",
+      "2": "BREAK",
+      "3": "QUESTION",
+      "4": "ENEMY",
+      "5": "PIPE",
+      "6": "COIN",
+      "7": "CANNON",
+      "8": "PLATFORM",
+      "99": "UNKNOWN"
+    },
+    "mapping": {
+      "0":  0,
+      "1":  1,
+      "2":  1,
+      "3":  4,
+      "4":  3,
+      "5":  1,
+      "6":  4,
+      "7":  2,
+      "8":  1,
+      "99": 0
+    }
+  },
+  "lode_runner": {
+    "_tile_names": {
+      "0": "EMPTY",
+      "1": "SOLID",
+      "2": "DIGGABLE",
+      "3": "ROPE",
+      "4": "LADDER",
+      "5": "GOLD",
+      "6": "ENEMY",
+      "7": "SPAWN",
+      "99": "UNKNOWN"
+    },
+    "mapping": {
+      "0":  0,
+      "1":  1,
+      "2":  1,
+      "3":  0,
+      "4":  0,
+      "5":  4,
+      "6":  3,
+      "7":  2,
+      "99": 0
+    }
+  },
+  "kid_icarus": {
+    "_tile_names": {
+      "0": "EMPTY",
+      "1": "SOLID",
+      "2": "DOOR",
+      "3": "HAZARD",
+      "4": "PLATFORM",
+      "99": "UNKNOWN"
+    },
+    "mapping": {
+      "0":  0,
+      "1":  1,
+      "2":  2,
+      "3":  1,
+      "4":  1,
+      "99": 0
+    }
+  },
+  "doom": {
+    "_tile_names": {
+      "0": "EMPTY",
+      "1": "WALL",
+      "2": "FLOOR",
+      "3": "ENEMY",
+      "4": "SPAWN",
+      "5": "ITEM",
+      "6": "DANGER",
+      "7": "DOOR",
+      "8": "STAIR",
+      "99": "UNKNOWN"
+    },
+    "_tile_images": {
+      "0": "doom_wall.png",
+      "1": "doom_empty.png",
+      "2": "doom_wall.png",
+      "3": "doom_interact.png",
+      "4": "doom_hazard.png",
+      "5": "doom_collect.png",
+      "6": "doom_hazard.png",
+      "7": "doom_interact.png",
+      "8": "doom_empty.png",
+      "99": "doom_empty.png"
+    },
+    "mapping": {
+      "0":  1,
+      "1":  1,
+      "2":  0,
+      "3":  3,
+      "4":  2,
+      "5":  4,
+      "6":  2,
+      "7":  2,
+      "8":  0,
+      "99": 0
+    }
+  },
+  "mega_man": {
+    "_tile_names": {
+      "0": "NULL",
+      "1": "GROUND",
+      "2": "BREAK",
+      "3": "HAZARD",
+      "4": "LADDER",
+      "5": "PICKUP",
+      "6": "MOVING",
+      "7": "ENEMY",
+      "99": "UNKNOWN"
+    },
+    "mapping": {
+      "0":  0,
+      "1":  1,
+      "2":  1,
+      "3":  1,
+      "4":  0,
+      "5":  4,
+      "6":  1,
+      "7":  3,
+      "99": 0
+    }
+  },
+  "dungeon": {
+    "_tile_names": {
+      "0": "UNKNOWN",
+      "1": "FLOOR",
+      "2": "WALL",
+      "3": "ENEMY",
+      "4": "TREASURE",
+      "5": "INTERACTIVE"
+    },
+    "_tile_images": {
+      "0": "empty.png",
+      "1": "empty.png",
+      "2": "solid.png",
+      "3": "dungeon_interactable.png",
+      "4": "bat.png",
+      "5": "treasure.png"
+    },
+    "mapping": {
+      "0": 0,
+      "1": 0,
+      "2": 1,
+      "3": 3,
+      "4": 4,
+      "5": 2
+    }
+  },
+  "pokemon": {
+    "_tile_names": {
+      "0": "EMPTY",
+      "1": "WALL",
+      "2": "FLOOR",
+      "3": "ENEMY",
+      "4": "OBJECT",
+      "5": "SPAWN",
+      "6": "WATER",
+      "7": "FENCE",
+      "8": "TREE",
+      "9": "HOUSE",
+      "10": "GRASS",
+      "99": "UNKNOWN"
+    },
+    "_tile_images": {
+      "0": "pokemon/tree.png",
+      "1": "pokemon/floor_0.png",
+      "2": "pokemon/tree.png",
+      "3": "pokemon/water.png",
+      "4": "pokemon/floor_4.png",
+      "5": "pokemon/pokeball.png",
+      "6": "pokemon/water.png",
+      "7": "pokemon/fence.png",
+      "8": "pokemon/tree.png",
+      "9": "pokemon/roof.png",
+      "10": "pokemon/floor_1.png",
+      "99": "pokemon/floor_0.png"
+    },
+    "mapping": {
+      "0":  1,
+      "1":  1,
+      "2":  0,
+      "3":  3,
+      "4":  4,
+      "5":  2,
+      "6":  2,
+      "7":  1,
+      "8":  1,
+      "9":  1,
+      "10": 0,
+      "99": 0
+    }
+  },
+  "sokoban": {
+    "_tile_names": {
+      "0": "EMPTY",
+      "1": "WALL",
+      "4": "BOX",
+      "5": "PLAYER"
+    },
+    "_tile_images": {
+      "0": "sokoban_empty.png",
+      "1": "sokoban_empty.png",
+      "2": "sokoban_wall.png",
+      "3": "sokoban_interact.png",
+      "4": "sokoban_hazard.png",
+      "5": "sokoban_collectable.png"
+    },
+    "mapping": {
+      "0": 0,
+      "1": 1,
+      "4": 2,
+      "5": 0
+    }
+  }
+}

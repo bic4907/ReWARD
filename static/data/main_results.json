@@ -1,0 +1,1028 @@
+{
+ "notes": "Parsed directly from the paper's LaTeX tables (authoritative). Values = Progress (normalized, 0-1), mean and std over 5 seeds. 'sig' = significance marks vs VIPCGRL (paired one-sided t-test: * p<0.05, ** p<0.01, *** p<0.001). best/second = bold/underline in paper. fewshot = main Table (3% target labels); zeroshot = appendix table (no target labels); fullshot = all domains labeled, varying number of training domains. Column keys: <target game>_unseen = Progress on held-out target domain; <target game>_seen = Progress on the other four domains.",
+ "fewshot": {
+  "caption": "Generalization performance with different unseen games (few-shot, 3% target labels)",
+  "columns": [
+   "doom_unseen",
+   "doom_seen",
+   "pokemon_unseen",
+   "pokemon_seen",
+   "sokoban_unseen",
+   "sokoban_seen",
+   "dungeon_unseen",
+   "dungeon_seen",
+   "zelda_unseen",
+   "zelda_seen"
+  ],
+  "rows": [
+   {
+    "method": "VLM-RM",
+    "values": {
+     "doom_unseen": {
+      "mean": 0.208,
+      "std": 0.04,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "doom_seen": {
+      "mean": 0.192,
+      "std": 0.02,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "pokemon_unseen": {
+      "mean": 0.19,
+      "std": 0.03,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "pokemon_seen": {
+      "mean": 0.171,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "sokoban_unseen": {
+      "mean": 0.225,
+      "std": 0.06,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "sokoban_seen": {
+      "mean": 0.195,
+      "std": 0.02,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "dungeon_unseen": {
+      "mean": 0.169,
+      "std": 0.03,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "dungeon_seen": {
+      "mean": 0.154,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "zelda_unseen": {
+      "mean": 0.218,
+      "std": 0.03,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "zelda_seen": {
+      "mean": 0.235,
+      "std": 0.02,
+      "sig": "",
+      "best": false,
+      "second": false
+     }
+    }
+   },
+   {
+    "method": "IPCGRL",
+    "values": {
+     "doom_unseen": {
+      "mean": 0.707,
+      "std": 0.02,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "doom_seen": {
+      "mean": 0.647,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "pokemon_unseen": {
+      "mean": 0.579,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "pokemon_seen": {
+      "mean": 0.674,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "sokoban_unseen": {
+      "mean": 0.626,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "sokoban_seen": {
+      "mean": 0.677,
+      "std": 0.0,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "dungeon_unseen": {
+      "mean": 0.463,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "dungeon_seen": {
+      "mean": 0.688,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "zelda_unseen": {
+      "mean": 0.583,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "zelda_seen": {
+      "mean": 0.686,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     }
+    }
+   },
+   {
+    "method": "MIPCGRL",
+    "values": {
+     "doom_unseen": {
+      "mean": 0.723,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "doom_seen": {
+      "mean": 0.638,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "pokemon_unseen": {
+      "mean": 0.565,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "pokemon_seen": {
+      "mean": 0.661,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "sokoban_unseen": {
+      "mean": 0.655,
+      "std": 0.02,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "sokoban_seen": {
+      "mean": 0.658,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "dungeon_unseen": {
+      "mean": 0.472,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "dungeon_seen": {
+      "mean": 0.676,
+      "std": 0.0,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "zelda_unseen": {
+      "mean": 0.563,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "zelda_seen": {
+      "mean": 0.678,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     }
+    }
+   },
+   {
+    "method": "VIPCGRL",
+    "values": {
+     "doom_unseen": {
+      "mean": 0.759,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "doom_seen": {
+      "mean": 0.659,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "pokemon_unseen": {
+      "mean": 0.536,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "pokemon_seen": {
+      "mean": 0.678,
+      "std": 0.0,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "sokoban_unseen": {
+      "mean": 0.665,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "sokoban_seen": {
+      "mean": 0.689,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "dungeon_unseen": {
+      "mean": 0.53,
+      "std": 0.02,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "dungeon_seen": {
+      "mean": 0.701,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "zelda_unseen": {
+      "mean": 0.574,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "zelda_seen": {
+      "mean": 0.695,
+      "std": 0.0,
+      "sig": "",
+      "best": false,
+      "second": false
+     }
+    }
+   },
+   {
+    "method": "ReWARD (−L_dir)",
+    "values": {
+     "doom_unseen": {
+      "mean": 0.811,
+      "std": 0.01,
+      "sig": "***",
+      "best": false,
+      "second": true
+     },
+     "doom_seen": {
+      "mean": 0.669,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": true
+     },
+     "pokemon_unseen": {
+      "mean": 0.658,
+      "std": 0.0,
+      "sig": "***",
+      "best": false,
+      "second": true
+     },
+     "pokemon_seen": {
+      "mean": 0.704,
+      "std": 0.01,
+      "sig": "**",
+      "best": false,
+      "second": true
+     },
+     "sokoban_unseen": {
+      "mean": 0.713,
+      "std": 0.02,
+      "sig": "*",
+      "best": true,
+      "second": false
+     },
+     "sokoban_seen": {
+      "mean": 0.699,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": true
+     },
+     "dungeon_unseen": {
+      "mean": 0.603,
+      "std": 0.01,
+      "sig": "***",
+      "best": true,
+      "second": false
+     },
+     "dungeon_seen": {
+      "mean": 0.721,
+      "std": 0.01,
+      "sig": "*",
+      "best": false,
+      "second": true
+     },
+     "zelda_unseen": {
+      "mean": 0.637,
+      "std": 0.02,
+      "sig": "**",
+      "best": true,
+      "second": false
+     },
+     "zelda_seen": {
+      "mean": 0.726,
+      "std": 0.01,
+      "sig": "**",
+      "best": true,
+      "second": false
+     }
+    }
+   },
+   {
+    "method": "ReWARD",
+    "values": {
+     "doom_unseen": {
+      "mean": 0.819,
+      "std": 0.01,
+      "sig": "***",
+      "best": true,
+      "second": false
+     },
+     "doom_seen": {
+      "mean": 0.673,
+      "std": 0.01,
+      "sig": "*",
+      "best": true,
+      "second": false
+     },
+     "pokemon_unseen": {
+      "mean": 0.672,
+      "std": 0.01,
+      "sig": "***",
+      "best": true,
+      "second": false
+     },
+     "pokemon_seen": {
+      "mean": 0.719,
+      "std": 0.02,
+      "sig": "**",
+      "best": true,
+      "second": false
+     },
+     "sokoban_unseen": {
+      "mean": 0.713,
+      "std": 0.01,
+      "sig": "***",
+      "best": true,
+      "second": false
+     },
+     "sokoban_seen": {
+      "mean": 0.703,
+      "std": 0.01,
+      "sig": "*",
+      "best": true,
+      "second": false
+     },
+     "dungeon_unseen": {
+      "mean": 0.599,
+      "std": 0.01,
+      "sig": "**",
+      "best": false,
+      "second": true
+     },
+     "dungeon_seen": {
+      "mean": 0.729,
+      "std": 0.02,
+      "sig": "*",
+      "best": true,
+      "second": false
+     },
+     "zelda_unseen": {
+      "mean": 0.633,
+      "std": 0.01,
+      "sig": "**",
+      "best": false,
+      "second": true
+     },
+     "zelda_seen": {
+      "mean": 0.719,
+      "std": 0.01,
+      "sig": "*",
+      "best": false,
+      "second": true
+     }
+    }
+   }
+  ]
+ },
+ "zeroshot": {
+  "caption": "Zero-shot generalization to unseen domains",
+  "columns": [
+   "doom_unseen",
+   "doom_seen",
+   "pokemon_unseen",
+   "pokemon_seen",
+   "sokoban_unseen",
+   "sokoban_seen",
+   "dungeon_unseen",
+   "dungeon_seen",
+   "zelda_unseen",
+   "zelda_seen"
+  ],
+  "rows": [
+   {
+    "method": "IPCGRL",
+    "values": {
+     "doom_unseen": {
+      "mean": 0.681,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "doom_seen": {
+      "mean": 0.615,
+      "std": 0.005,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "pokemon_unseen": {
+      "mean": 0.567,
+      "std": 0.008,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "pokemon_seen": {
+      "mean": 0.654,
+      "std": 0.011,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "sokoban_unseen": {
+      "mean": 0.658,
+      "std": 0.009,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "sokoban_seen": {
+      "mean": 0.649,
+      "std": 0.004,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "dungeon_unseen": {
+      "mean": 0.458,
+      "std": 0.009,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "dungeon_seen": {
+      "mean": 0.677,
+      "std": 0.004,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "zelda_unseen": {
+      "mean": 0.561,
+      "std": 0.01,
+      "sig": "",
+      "best": true,
+      "second": false
+     },
+     "zelda_seen": {
+      "mean": 0.664,
+      "std": 0.002,
+      "sig": "",
+      "best": false,
+      "second": false
+     }
+    }
+   },
+   {
+    "method": "MIPCGRL",
+    "values": {
+     "doom_unseen": {
+      "mean": 0.714,
+      "std": 0.017,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "doom_seen": {
+      "mean": 0.611,
+      "std": 0.007,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "pokemon_unseen": {
+      "mean": 0.576,
+      "std": 0.01,
+      "sig": "",
+      "best": true,
+      "second": false
+     },
+     "pokemon_seen": {
+      "mean": 0.662,
+      "std": 0.004,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "sokoban_unseen": {
+      "mean": 0.597,
+      "std": 0.013,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "sokoban_seen": {
+      "mean": 0.632,
+      "std": 0.003,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "dungeon_unseen": {
+      "mean": 0.477,
+      "std": 0.017,
+      "sig": "",
+      "best": false,
+      "second": true
+     },
+     "dungeon_seen": {
+      "mean": 0.659,
+      "std": 0.004,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "zelda_unseen": {
+      "mean": 0.556,
+      "std": 0.013,
+      "sig": "",
+      "best": false,
+      "second": true
+     },
+     "zelda_seen": {
+      "mean": 0.661,
+      "std": 0.014,
+      "sig": "",
+      "best": false,
+      "second": false
+     }
+    }
+   },
+   {
+    "method": "VIPCGRL",
+    "values": {
+     "doom_unseen": {
+      "mean": 0.715,
+      "std": 0.035,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "doom_seen": {
+      "mean": 0.657,
+      "std": 0.005,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "pokemon_unseen": {
+      "mean": 0.488,
+      "std": 0.036,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "pokemon_seen": {
+      "mean": 0.664,
+      "std": 0.032,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "sokoban_unseen": {
+      "mean": 0.627,
+      "std": 0.042,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "sokoban_seen": {
+      "mean": 0.688,
+      "std": 0.004,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "dungeon_unseen": {
+      "mean": 0.534,
+      "std": 0.013,
+      "sig": "",
+      "best": true,
+      "second": false
+     },
+     "dungeon_seen": {
+      "mean": 0.707,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "zelda_unseen": {
+      "mean": 0.47,
+      "std": 0.029,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "zelda_seen": {
+      "mean": 0.703,
+      "std": 0.002,
+      "sig": "",
+      "best": false,
+      "second": false
+     }
+    }
+   },
+   {
+    "method": "ReWARD (−L_dir)",
+    "values": {
+     "doom_unseen": {
+      "mean": 0.739,
+      "std": 0.006,
+      "sig": "",
+      "best": true,
+      "second": false
+     },
+     "doom_seen": {
+      "mean": 0.69,
+      "std": 0.027,
+      "sig": "*",
+      "best": true,
+      "second": false
+     },
+     "pokemon_unseen": {
+      "mean": 0.575,
+      "std": 0.008,
+      "sig": "**",
+      "best": false,
+      "second": true
+     },
+     "pokemon_seen": {
+      "mean": 0.707,
+      "std": 0.004,
+      "sig": "*",
+      "best": false,
+      "second": true
+     },
+     "sokoban_unseen": {
+      "mean": 0.706,
+      "std": 0.018,
+      "sig": "**",
+      "best": true,
+      "second": false
+     },
+     "sokoban_seen": {
+      "mean": 0.717,
+      "std": 0.011,
+      "sig": "**",
+      "best": true,
+      "second": false
+     },
+     "dungeon_unseen": {
+      "mean": 0.398,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "dungeon_seen": {
+      "mean": 0.728,
+      "std": 0.011,
+      "sig": "*",
+      "best": false,
+      "second": true
+     },
+     "zelda_unseen": {
+      "mean": 0.525,
+      "std": 0.014,
+      "sig": "**",
+      "best": false,
+      "second": false
+     },
+     "zelda_seen": {
+      "mean": 0.735,
+      "std": 0.014,
+      "sig": "**",
+      "best": false,
+      "second": true
+     }
+    }
+   },
+   {
+    "method": "ReWARD",
+    "values": {
+     "doom_unseen": {
+      "mean": 0.738,
+      "std": 0.013,
+      "sig": "",
+      "best": false,
+      "second": true
+     },
+     "doom_seen": {
+      "mean": 0.682,
+      "std": 0.025,
+      "sig": "*",
+      "best": false,
+      "second": true
+     },
+     "pokemon_unseen": {
+      "mean": 0.568,
+      "std": 0.013,
+      "sig": "**",
+      "best": false,
+      "second": false
+     },
+     "pokemon_seen": {
+      "mean": 0.709,
+      "std": 0.003,
+      "sig": "*",
+      "best": true,
+      "second": false
+     },
+     "sokoban_unseen": {
+      "mean": 0.7,
+      "std": 0.018,
+      "sig": "**",
+      "best": false,
+      "second": true
+     },
+     "sokoban_seen": {
+      "mean": 0.714,
+      "std": 0.012,
+      "sig": "**",
+      "best": false,
+      "second": true
+     },
+     "dungeon_unseen": {
+      "mean": 0.41,
+      "std": 0.007,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "dungeon_seen": {
+      "mean": 0.756,
+      "std": 0.009,
+      "sig": "**",
+      "best": true,
+      "second": false
+     },
+     "zelda_unseen": {
+      "mean": 0.531,
+      "std": 0.008,
+      "sig": "*",
+      "best": false,
+      "second": false
+     },
+     "zelda_seen": {
+      "mean": 0.738,
+      "std": 0.011,
+      "sig": "**",
+      "best": true,
+      "second": false
+     }
+    }
+   }
+  ]
+ },
+ "fullshot": {
+  "caption": "Full-shot controllability with varying numbers of training domains",
+  "columns": [
+   "2_domains",
+   "3_domains",
+   "5_domains"
+  ],
+  "rows": [
+   {
+    "method": "IPCGRL",
+    "values": {
+     "2_domains": {
+      "mean": 0.602,
+      "std": 0.0,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "3_domains": {
+      "mean": 0.625,
+      "std": 0.0,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "5_domains": {
+      "mean": 0.648,
+      "std": 0.0,
+      "sig": "",
+      "best": false,
+      "second": false
+     }
+    }
+   },
+   {
+    "method": "MIPCGRL",
+    "values": {
+     "2_domains": {
+      "mean": 0.61,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "3_domains": {
+      "mean": 0.618,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "5_domains": {
+      "mean": 0.634,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     }
+    }
+   },
+   {
+    "method": "VIPCGRL",
+    "values": {
+     "2_domains": {
+      "mean": 0.603,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "3_domains": {
+      "mean": 0.638,
+      "std": 0.0,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "5_domains": {
+      "mean": 0.684,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     }
+    }
+   },
+   {
+    "method": "ReWARD (−L_dec)",
+    "values": {
+     "2_domains": {
+      "mean": 0.614,
+      "std": 0.0,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "3_domains": {
+      "mean": 0.656,
+      "std": 0.0,
+      "sig": "**",
+      "best": true,
+      "second": false
+     },
+     "5_domains": {
+      "mean": 0.7,
+      "std": 0.0,
+      "sig": "",
+      "best": false,
+      "second": false
+     }
+    }
+   },
+   {
+    "method": "ReWARD (−L_dir)",
+    "values": {
+     "2_domains": {
+      "mean": 0.625,
+      "std": 0.01,
+      "sig": "*",
+      "best": false,
+      "second": true
+     },
+     "3_domains": {
+      "mean": 0.648,
+      "std": 0.0,
+      "sig": "**",
+      "best": false,
+      "second": true
+     },
+     "5_domains": {
+      "mean": 0.704,
+      "std": 0.01,
+      "sig": "*",
+      "best": false,
+      "second": true
+     }
+    }
+   },
+   {
+    "method": "ReWARD",
+    "values": {
+     "2_domains": {
+      "mean": 0.627,
+      "std": 0.01,
+      "sig": "*",
+      "best": true,
+      "second": false
+     },
+     "3_domains": {
+      "mean": 0.641,
+      "std": 0.01,
+      "sig": "",
+      "best": false,
+      "second": false
+     },
+     "5_domains": {
+      "mean": 0.707,
+      "std": 0.01,
+      "sig": "*",
+      "best": true,
+      "second": false
+     }
+    }
+   }
+  ]
+ }
+}

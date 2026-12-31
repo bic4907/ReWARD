@@ -1,0 +1,21 @@
+program: train_mipcgrl_encoder_mg.py
+project: aaai27_encoder_mipcgrl_fullshot
+method: grid
+metric:
+  goal: minimize
+  name: val/mse_unseen_overall
+parameters:
+  game:
+    values: ['all']
+  overwrite:
+    value: false
+  saves_dir:
+    value: 'saves/mipcgrl_fullshot'
+  # ── MIPCGRL  before  for : task classifier weight ──
+  classifier_weight:
+    value: 1.0
+command:
+  - ${interpreter}
+  - ${program}
+  - ${args_no_hyphens}
+# total runs: 1

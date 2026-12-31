@@ -1,0 +1,21 @@
+program: eval_cpcgrl.py
+project: aaai27_eval_cpcgrl_fullshot
+method: grid
+metric:
+  goal: minimize
+  name: unseen/reg_unseen_overall
+parameters:
+  game:
+    values: ['all']
+  dataset_reward_enum:
+    values: [0, 1, 2, 3, 4]
+  seed:
+    values: [0, 1, 2]
+  reevaluate:
+    value: false
+  saves_dir:
+    value: 'saves/cpcgrl_fullshot'
+command:
+  - ${interpreter}
+  - ${program}
+  - ${args_no_hyphens}

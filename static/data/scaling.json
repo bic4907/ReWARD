@@ -1,0 +1,651 @@
+{
+ "notes": "x = unseen(target)-domain data usage ratio. x=0: zero-shot (no target data); x=0.03: few-shot labeled target data (ground-truth reward); x>0.03: additional unlabeled target levels supervised with rewards predicted by the reward decoder ('Predicted reward' region). The paper x-axis is a piecewise/compressed scale with ticks 0, 0.03, 0.1, 0.4, 0.7, 1.0 (0-0.03 region widened, shaded 'Labeled'). x=0.2 exists in raw data but is excluded in the paper figure (and here). y = Progress on the unseen domain, min-max normalized per (game, reward type) using bounds computed over these runs (almost always 0-100, i.e. y ~= Progress/100; exceptions: sokoban Region min 23.36, zelda Path Length max 97.92), averaged over reward types/instructions per seed; mean and std across n=5 seeds (paper draws mean +/- std band). VIPCGRL exists only at 0 and 0.03. series keys: vipcgrl='VIPCGRL', reward_no_dir='ReWARD (-L_dir)', reward='ReWARD'. Paper colors: VIPCGRL #DB4437 (circle), ReWARD(-L_dir) #0F9D58 (square), ReWARD #4285F4 (triangle). Annotations: 'Reward prediction' = ReWARD(-L_dir)@1.0 minus VIPCGRL@0.03 (dashed horizontal line from VIPCGRL@0.03, arrow at x=1.0); 'Domain alignment' = ReWARD@0.4 minus ReWARD(-L_dir)@0.4 (arrow at x=0.4). Paper panel order: Doom, Pokemon, Sokoban, Dungeon, Zelda.",
+ "x_ticks": [
+  0,
+  0.03,
+  0.1,
+  0.4,
+  0.7,
+  1.0
+ ],
+ "labeled_max_x": 0.03,
+ "panel_order": [
+  "doom",
+  "pokemon",
+  "sokoban",
+  "dungeon",
+  "zelda"
+ ],
+ "series_labels": {
+  "vipcgrl": "VIPCGRL",
+  "reward_no_dir": "ReWARD (−L_dir)",
+  "reward": "ReWARD"
+ },
+ "series_colors": {
+  "vipcgrl": "#DB4437",
+  "reward_no_dir": "#0F9D58",
+  "reward": "#4285F4"
+ },
+ "domains": {
+  "doom": {
+   "label": "Doom",
+   "series": {
+    "vipcgrl": [
+     {
+      "x": 0.0,
+      "mean": 0.71529,
+      "std": 0.03467,
+      "n": 5
+     },
+     {
+      "x": 0.03,
+      "mean": 0.75863,
+      "std": 0.01015,
+      "n": 5
+     }
+    ],
+    "reward_no_dir": [
+     {
+      "x": 0.0,
+      "mean": 0.7388,
+      "std": 0.0058,
+      "n": 5
+     },
+     {
+      "x": 0.03,
+      "mean": 0.76444,
+      "std": 0.01344,
+      "n": 5
+     },
+     {
+      "x": 0.1,
+      "mean": 0.78994,
+      "std": 0.00911,
+      "n": 5
+     },
+     {
+      "x": 0.4,
+      "mean": 0.79342,
+      "std": 0.00615,
+      "n": 5
+     },
+     {
+      "x": 0.6,
+      "mean": 0.79927,
+      "std": 0.00481,
+      "n": 5
+     },
+     {
+      "x": 0.8,
+      "mean": 0.80737,
+      "std": 0.00754,
+      "n": 5
+     },
+     {
+      "x": 1.0,
+      "mean": 0.8111,
+      "std": 0.00885,
+      "n": 5
+     }
+    ],
+    "reward": [
+     {
+      "x": 0.0,
+      "mean": 0.73761,
+      "std": 0.01269,
+      "n": 5
+     },
+     {
+      "x": 0.03,
+      "mean": 0.75116,
+      "std": 0.00609,
+      "n": 5
+     },
+     {
+      "x": 0.1,
+      "mean": 0.79269,
+      "std": 0.00912,
+      "n": 5
+     },
+     {
+      "x": 0.4,
+      "mean": 0.80999,
+      "std": 0.00638,
+      "n": 5
+     },
+     {
+      "x": 0.6,
+      "mean": 0.81198,
+      "std": 0.00719,
+      "n": 5
+     },
+     {
+      "x": 0.8,
+      "mean": 0.8214,
+      "std": 0.01183,
+      "n": 5
+     },
+     {
+      "x": 1.0,
+      "mean": 0.81859,
+      "std": 0.01024,
+      "n": 5
+     }
+    ]
+   },
+   "annotations": {
+    "reward_prediction": {
+     "from_series": "vipcgrl",
+     "from_x": 0.03,
+     "to_series": "reward_no_dir",
+     "to_x": 1.0,
+     "delta": 0.0525,
+     "pct": 6.9
+    },
+    "domain_alignment": {
+     "from_series": "reward_no_dir",
+     "to_series": "reward",
+     "x": 0.4,
+     "delta": 0.0166,
+     "pct": 2.1
+    }
+   }
+  },
+  "pokemon": {
+   "label": "Pokémon",
+   "series": {
+    "vipcgrl": [
+     {
+      "x": 0.0,
+      "mean": 0.48818,
+      "std": 0.03627,
+      "n": 5
+     },
+     {
+      "x": 0.03,
+      "mean": 0.53634,
+      "std": 0.01136,
+      "n": 5
+     }
+    ],
+    "reward_no_dir": [
+     {
+      "x": 0.0,
+      "mean": 0.57455,
+      "std": 0.00809,
+      "n": 5
+     },
+     {
+      "x": 0.03,
+      "mean": 0.61599,
+      "std": 0.00411,
+      "n": 5
+     },
+     {
+      "x": 0.1,
+      "mean": 0.60182,
+      "std": 0.01009,
+      "n": 5
+     },
+     {
+      "x": 0.4,
+      "mean": 0.60152,
+      "std": 0.01449,
+      "n": 5
+     },
+     {
+      "x": 0.6,
+      "mean": 0.64335,
+      "std": 0.0088,
+      "n": 5
+     },
+     {
+      "x": 0.8,
+      "mean": 0.64102,
+      "std": 0.01368,
+      "n": 5
+     },
+     {
+      "x": 1.0,
+      "mean": 0.65827,
+      "std": 0.00434,
+      "n": 5
+     }
+    ],
+    "reward": [
+     {
+      "x": 0.0,
+      "mean": 0.56829,
+      "std": 0.01324,
+      "n": 5
+     },
+     {
+      "x": 0.03,
+      "mean": 0.62748,
+      "std": 0.00975,
+      "n": 5
+     },
+     {
+      "x": 0.1,
+      "mean": 0.61327,
+      "std": 0.00356,
+      "n": 5
+     },
+     {
+      "x": 0.4,
+      "mean": 0.61824,
+      "std": 0.01379,
+      "n": 5
+     },
+     {
+      "x": 0.6,
+      "mean": 0.63919,
+      "std": 0.01105,
+      "n": 5
+     },
+     {
+      "x": 0.8,
+      "mean": 0.64332,
+      "std": 0.01607,
+      "n": 5
+     },
+     {
+      "x": 1.0,
+      "mean": 0.67163,
+      "std": 0.0062,
+      "n": 5
+     }
+    ]
+   },
+   "annotations": {
+    "reward_prediction": {
+     "from_series": "vipcgrl",
+     "from_x": 0.03,
+     "to_series": "reward_no_dir",
+     "to_x": 1.0,
+     "delta": 0.1219,
+     "pct": 22.7
+    },
+    "domain_alignment": {
+     "from_series": "reward_no_dir",
+     "to_series": "reward",
+     "x": 0.4,
+     "delta": 0.0167,
+     "pct": 2.8
+    }
+   }
+  },
+  "sokoban": {
+   "label": "Sokoban",
+   "series": {
+    "vipcgrl": [
+     {
+      "x": 0.0,
+      "mean": 0.62184,
+      "std": 0.04241,
+      "n": 5
+     },
+     {
+      "x": 0.03,
+      "mean": 0.65948,
+      "std": 0.01108,
+      "n": 5
+     }
+    ],
+    "reward_no_dir": [
+     {
+      "x": 0.0,
+      "mean": 0.701,
+      "std": 0.01795,
+      "n": 5
+     },
+     {
+      "x": 0.03,
+      "mean": 0.68641,
+      "std": 0.02134,
+      "n": 5
+     },
+     {
+      "x": 0.1,
+      "mean": 0.6927,
+      "std": 0.00385,
+      "n": 5
+     },
+     {
+      "x": 0.4,
+      "mean": 0.69523,
+      "std": 0.00117,
+      "n": 5
+     },
+     {
+      "x": 0.6,
+      "mean": 0.70652,
+      "std": 0.01248,
+      "n": 5
+     },
+     {
+      "x": 0.8,
+      "mean": 0.69664,
+      "std": 0.00707,
+      "n": 5
+     },
+     {
+      "x": 1.0,
+      "mean": 0.70798,
+      "std": 0.02011,
+      "n": 5
+     }
+    ],
+    "reward": [
+     {
+      "x": 0.0,
+      "mean": 0.69499,
+      "std": 0.01786,
+      "n": 5
+     },
+     {
+      "x": 0.03,
+      "mean": 0.66853,
+      "std": 0.01355,
+      "n": 5
+     },
+     {
+      "x": 0.1,
+      "mean": 0.68721,
+      "std": 0.00674,
+      "n": 5
+     },
+     {
+      "x": 0.4,
+      "mean": 0.70034,
+      "std": 0.0039,
+      "n": 5
+     },
+     {
+      "x": 0.6,
+      "mean": 0.69243,
+      "std": 0.00528,
+      "n": 5
+     },
+     {
+      "x": 0.8,
+      "mean": 0.70379,
+      "std": 0.00692,
+      "n": 5
+     },
+     {
+      "x": 1.0,
+      "mean": 0.70825,
+      "std": 0.00775,
+      "n": 5
+     }
+    ]
+   },
+   "annotations": {
+    "reward_prediction": {
+     "from_series": "vipcgrl",
+     "from_x": 0.03,
+     "to_series": "reward_no_dir",
+     "to_x": 1.0,
+     "delta": 0.0485,
+     "pct": 7.4
+    },
+    "domain_alignment": {
+     "from_series": "reward_no_dir",
+     "to_series": "reward",
+     "x": 0.4,
+     "delta": 0.0051,
+     "pct": 0.7
+    }
+   }
+  },
+  "dungeon": {
+   "label": "Dungeon",
+   "series": {
+    "vipcgrl": [
+     {
+      "x": 0.0,
+      "mean": 0.53354,
+      "std": 0.0131,
+      "n": 5
+     },
+     {
+      "x": 0.03,
+      "mean": 0.53017,
+      "std": 0.02041,
+      "n": 5
+     }
+    ],
+    "reward_no_dir": [
+     {
+      "x": 0.0,
+      "mean": 0.39811,
+      "std": 0.00979,
+      "n": 5
+     },
+     {
+      "x": 0.03,
+      "mean": 0.5556,
+      "std": 0.00947,
+      "n": 5
+     },
+     {
+      "x": 0.1,
+      "mean": 0.57168,
+      "std": 0.00715,
+      "n": 5
+     },
+     {
+      "x": 0.4,
+      "mean": 0.61515,
+      "std": 0.00611,
+      "n": 5
+     },
+     {
+      "x": 0.6,
+      "mean": 0.61317,
+      "std": 0.00416,
+      "n": 5
+     },
+     {
+      "x": 0.8,
+      "mean": 0.58395,
+      "std": 0.01378,
+      "n": 5
+     },
+     {
+      "x": 1.0,
+      "mean": 0.60288,
+      "std": 0.00875,
+      "n": 5
+     }
+    ],
+    "reward": [
+     {
+      "x": 0.0,
+      "mean": 0.41001,
+      "std": 0.00706,
+      "n": 5
+     },
+     {
+      "x": 0.03,
+      "mean": 0.54429,
+      "std": 0.0154,
+      "n": 5
+     },
+     {
+      "x": 0.1,
+      "mean": 0.57273,
+      "std": 0.01064,
+      "n": 5
+     },
+     {
+      "x": 0.4,
+      "mean": 0.61389,
+      "std": 0.00793,
+      "n": 5
+     },
+     {
+      "x": 0.6,
+      "mean": 0.61682,
+      "std": 0.01109,
+      "n": 5
+     },
+     {
+      "x": 0.8,
+      "mean": 0.59233,
+      "std": 0.01041,
+      "n": 5
+     },
+     {
+      "x": 1.0,
+      "mean": 0.59896,
+      "std": 0.00543,
+      "n": 5
+     }
+    ]
+   },
+   "annotations": {
+    "reward_prediction": {
+     "from_series": "vipcgrl",
+     "from_x": 0.03,
+     "to_series": "reward_no_dir",
+     "to_x": 1.0,
+     "delta": 0.0727,
+     "pct": 13.7
+    },
+    "domain_alignment": {
+     "from_series": "reward_no_dir",
+     "to_series": "reward",
+     "x": 0.4,
+     "delta": -0.0013,
+     "pct": -0.2
+    }
+   }
+  },
+  "zelda": {
+   "label": "Zelda",
+   "series": {
+    "vipcgrl": [
+     {
+      "x": 0.0,
+      "mean": 0.47063,
+      "std": 0.02912,
+      "n": 5
+     },
+     {
+      "x": 0.03,
+      "mean": 0.57482,
+      "std": 0.01035,
+      "n": 5
+     }
+    ],
+    "reward_no_dir": [
+     {
+      "x": 0.0,
+      "mean": 0.52599,
+      "std": 0.01398,
+      "n": 5
+     },
+     {
+      "x": 0.03,
+      "mean": 0.58021,
+      "std": 0.01192,
+      "n": 5
+     },
+     {
+      "x": 0.1,
+      "mean": 0.5952,
+      "std": 0.01634,
+      "n": 5
+     },
+     {
+      "x": 0.4,
+      "mean": 0.60924,
+      "std": 0.00637,
+      "n": 5
+     },
+     {
+      "x": 0.6,
+      "mean": 0.61321,
+      "std": 0.01894,
+      "n": 5
+     },
+     {
+      "x": 0.8,
+      "mean": 0.64813,
+      "std": 0.02237,
+      "n": 5
+     },
+     {
+      "x": 1.0,
+      "mean": 0.63792,
+      "std": 0.02414,
+      "n": 5
+     }
+    ],
+    "reward": [
+     {
+      "x": 0.0,
+      "mean": 0.53231,
+      "std": 0.00828,
+      "n": 5
+     },
+     {
+      "x": 0.03,
+      "mean": 0.58443,
+      "std": 0.00659,
+      "n": 5
+     },
+     {
+      "x": 0.1,
+      "mean": 0.60462,
+      "std": 0.00768,
+      "n": 5
+     },
+     {
+      "x": 0.4,
+      "mean": 0.61904,
+      "std": 0.01284,
+      "n": 5
+     },
+     {
+      "x": 0.6,
+      "mean": 0.6352,
+      "std": 0.02365,
+      "n": 5
+     },
+     {
+      "x": 0.8,
+      "mean": 0.62946,
+      "std": 0.00362,
+      "n": 5
+     },
+     {
+      "x": 1.0,
+      "mean": 0.63461,
+      "std": 0.01274,
+      "n": 5
+     }
+    ]
+   },
+   "annotations": {
+    "reward_prediction": {
+     "from_series": "vipcgrl",
+     "from_x": 0.03,
+     "to_series": "reward_no_dir",
+     "to_x": 1.0,
+     "delta": 0.0631,
+     "pct": 11.0
+    },
+    "domain_alignment": {
+     "from_series": "reward_no_dir",
+     "to_series": "reward",
+     "x": 0.4,
+     "delta": 0.0098,
+     "pct": 1.6
+    }
+   }
+  }
+ }
+}

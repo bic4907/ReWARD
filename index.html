@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReWARD: Cross-Domain Reward Estimation with Aligned Representation Directions for Level Generation via Reinforcement Learning (AAAI 2027)</title>
+<meta name="description" content="ReWARD transfers condition–reward knowledge across domains so an RL level generator can follow natural-language instructions in a new domain from only a few reward labels. AAAI 2027.">
+<link rel="canonical" href="https://bic4907.github.io/ReWARD/">
+<meta name="citation_title" content="ReWARD: Cross-Domain Reward Estimation with Aligned Representation Directions for Level Generation via Reinforcement Learning">
+<meta name="citation_author" content="Baek, In-Chang">
+<meta name="citation_author" content="Hwang, Geumhwan">
+<meta name="citation_author" content="Jiang, Zehua">
+<meta name="citation_author" content="Togelius, Julian">
+<meta name="citation_author" content="Kim, KyungJoong">
+<meta name="citation_conference_title" content="AAAI Conference on Artificial Intelligence">
+<meta name="citation_publication_date" content="2027">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ReWARD: Cross-Domain Reward Estimation with Aligned Representation Directions">
+<meta property="og:description" content="Teach an RL level generator a new domain from only a few reward labels. AAAI 2027.">
+<meta property="og:image" content="https://bic4907.github.io/ReWARD/static/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://bic4907.github.io/ReWARD/">
+<link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/site.css?v=20261224a">
+<script>document.documentElement.className=document.documentElement.className.replace('no-js','js');try{var q=/[?&]theme=(dark|light)/.exec(location.search);var t=q?q[1]:localStorage.getItem('reward-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span>Re</span>WARD</a>
+    <div class="navlinks">
+      <a href="#problem" data-sec="problem">Problem</a>
+      <a href="#method" data-sec="method">Method</a>
+      <a href="#scaling" data-sec="scaling">Scaling</a>
+      <a href="#demo" data-sec="demo">Results</a>
+      <a href="#paper" data-sec="paper bibtex">Paper</a>
+    </div>
+    <label class="navsel"><span class="navsel-k">Section</span>
+      <select id="navSel" aria-label="Jump to section">
+        <option value="top" data-sec="top">Overview</option>
+        <option value="problem" data-sec="problem">Problem</option>
+        <option value="method" data-sec="method">Method</option>
+        <option value="scaling" data-sec="scaling">Results</option>
+        <option value="demo" data-sec="demo">Rollouts</option>
+        <option value="paper" data-sec="paper bibtex">Paper</option>
+      </select>
+    </label>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-stage">
+    <video class="hero-bg" id="heroBg" src="static/video/hero_bg.mp4?v=2" poster="static/video/hero_bg_poster.jpg?v=2" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <div class="hero-shade" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="venue">AAAI 2027</div>
+    <h1 class="title"><span class="re">Re</span>WARD</h1>
+    <p class="subtitle">Cross-Domain Reward Estimation with Aligned Representation Directions for Level Generation via Reinforcement Learning</p>
+    <nav class="chapters" aria-label="Chapters">
+      <a href="#problem" data-sec="problem"><b>01</b>Problem</a>
+      <a href="#method" data-sec="method"><b>02</b>Method</a>
+      <a href="#scaling" data-sec="scaling"><b>03</b>Results</a>
+      <a href="#demo" data-sec="demo"><b>04</b>Rollouts</a>
+      <a href="#paper" data-sec="paper bibtex"><b>05</b>Paper</a>
+    </nav>
+
+    <div class="authors">
+      <span><a href="https://inchang.dev/" target="_blank" rel="noopener">In-Chang Baek</a><sup>1</sup></span>
+      <span><a href="https://scholar.google.com/citations?user=C3q_QrIAAAAJ" target="_blank" rel="noopener">Geumhwan Hwang</a><sup>1</sup></span>
+      <span><a href="https://jiangzehua.github.io/" target="_blank" rel="noopener">Zehua Jiang</a><sup>2</sup></span>
+      <span><a href="http://julian.togelius.com/" target="_blank" rel="noopener">Julian Togelius</a><sup>2</sup></span>
+      <span><a href="https://cilab.gist.ac.kr/hp/people/" target="_blank" rel="noopener">KyungJoong Kim</a><sup>1</sup></span>
+    </div>
+    <div class="affils">
+      <span><sup>1</sup> GIST</span>
+      <span><sup>2</sup> New York University</span>
+    </div>
+
+    <div class="buttons primary-cta">
+      <a class="btn ghost" href="https://arxiv.org/abs/2612.17732" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+        Paper: arXiv
+      </a>
+      <a class="btn ghost" href="https://github.com/bic4907/ReWARD" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+        Code: GitHub
+      </a>
+    </div>
+  </div>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <!-- ===================== PROBLEM (first) ===================== -->
+  <section id="problem" class="gap reveal">
+    <div class="eyebrow">The problem</div>
+    <h2>A new domain has almost no rewards, and the old ones don&rsquo;t carry over</h2>
+    <p class="lede">An RL level generator needs a reward for every instruction: code that measures the level and scores it against the instructed target. Domains we already know come with these rewards. A new domain does not, and writing them again means new measurement code and new target scales, one domain at a time.</p>
+
+    <div class="card gap-lr" role="img" aria-label="Four source domains have rewards for every instruction. The new domain has rewards for only a few of its instructions.">
+      <div class="gl-col src">
+        <div class="gl-tag">Source domains</div>
+        <h3>A reward for every instruction</h3>
+        <div class="gl-rows">
+          <div class="gl-row g-doom"><span class="gap-g"><span class="gdot"></span>Doom</span><span class="dots" data-n="24" data-on="24"></span></div>
+          <div class="gl-row g-pokemon"><span class="gap-g"><span class="gdot"></span>Pokémon</span><span class="dots" data-n="24" data-on="24"></span></div>
+          <div class="gl-row g-sokoban"><span class="gap-g"><span class="gdot"></span>Sokoban</span><span class="dots" data-n="24" data-on="24"></span></div>
+          <div class="gl-row g-zelda"><span class="gap-g"><span class="gdot"></span>Zelda</span><span class="dots" data-n="24" data-on="24"></span></div>
+        </div>
+      </div>
+      <div class="gl-mid" aria-hidden="true">
+        <svg viewBox="0 0 64 40"><path d="M2 20H54" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 4" fill="none"/><path d="M50 14l7 6-7 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span class="gl-x">✕</span>
+        <span class="gl-q">copy the rewards?</span>
+      </div>
+      <div class="gl-col new">
+        <div class="gl-tag"><span class="gdot" style="--gc:var(--g-dungeon)"></span>New domain · Dungeon</div>
+        <h3>A reward for almost none</h3>
+        <div class="dots grid" data-n="100" data-on="3" data-g="dungeon"></div>
+        <p class="gl-say">Only a handful of instructions come with a reward. <em>The rest have none</em>, and writing them means building this domain&rsquo;s measurement code and target scales from scratch.</p>
+      </div>
+    </div>
+
+    <div class="card gap-sem">
+      <div>
+        <div class="gl-tag miss">Why not just reuse them</div>
+        <h3>The same words ask for different targets in each domain</h3>
+        <p>Instructions share descriptors like <code>minimal</code>, <code>traversable</code> and <code>lengthy</code>, but the target behind each word is set per domain. A reward written for a &ldquo;lengthy&rdquo; path in Pokémon (33 tiles) asks for less than a merely &ldquo;traversable&rdquo; one in Dungeon (35).</p>
+      </div>
+      <div>
+        <div class="strip" id="strip"></div>
+        <p class="note">Target path length (tiles) behind each descriptor: open dots are <code>minimal</code> and <code>traversable</code>, the filled dot is <code>lengthy</code>. From the paper&rsquo;s qualitative examples.</p>
+      </div>
+    </div>
+
+    <div class="gap-take two">
+      <div><div class="tag">WHAT BREAKS</div><p>Generators that learn only from labeled rewards (IPCGRL, MIPCGRL, VIPCGRL) train on that handful and leave <b class="miss">the rest</b> of the new domain&rsquo;s instructions unused.</p></div>
+      <div class="acc"><div class="tag">REWARD&rsquo;S ANSWER</div><p>Learn from the source domains how instructions map to rewards, keep each domain&rsquo;s own scale, and predict rewards for the unlabeled instructions (<a href="#method">method</a>).</p></div>
+    </div>
+    <p class="note" style="margin-top:12px">Dungeon is shown as the new domain; in the experiments each domain takes a turn, with a small few-shot label budget.</p>
+  </section>
+
+  <!-- ===================== METHOD ===================== -->
+  <section id="method" class="reveal">
+    <div class="eyebrow">How it works</div>
+    <h2>Two ideas carry rewards to a new domain</h2>
+    <p class="lede">ReWARD first maps instructions and levels into one shared space with a standard contrastive objective. Two additions on top of that space do the actual transfer.</p>
+
+    <div class="m2">
+      <article class="card mcard" id="mAlign">
+        <div class="mhead"><span class="mnum">1</span><span class="eyebrow">Align directions across domains</span></div>
+        <h3>&ldquo;More&rdquo; points the same way in every domain</h3>
+        <p class="mtext">For each domain and task, ReWARD finds the direction in which an instruction&rsquo;s embedding moves as its target value grows, and pulls these directions together across domains. Clusters stay apart, so each domain keeps its own scale.</p>
+        <div class="mstage emb-stage">
+          <button type="button" class="emb-tog" id="toyTog" aria-pressed="true" hidden><span class="et-track"><span class="et-knob"></span></span><span class="et-lab">Alignment <b>ON</b></span></button>
+          <canvas id="toyCv" width="920" height="640" role="img" aria-label="3D t-SNE of 1,153 path-length instruction embeddings from the trained ReWARD encoder, slowly rotating. Each domain occupies its own region, and each domain's arrow from short-path to long-path instructions points in a similar direction."></canvas>
+        </div>
+        <p class="emb-key"><svg width="34" height="10" viewBox="0 0 34 10" aria-hidden="true"><defs><linearGradient id="ekG" x1="0" x2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor"/></linearGradient></defs><path d="M2 5h24" stroke="url(#ekG)" stroke-width="3" stroke-linecap="round"/><path d="M25 1l7 4-7 4z" fill="currentColor"/></svg><span>One arrow per domain, from <b>short-path</b> to <b>long-path</b> instructions. Aligned arrows: &ldquo;longer&rdquo; points the same way everywhere.</span></p>
+        <div class="mfoot">
+          <div class="toy-legend" id="toyLegend"></div>
+          <div class="mread"><b id="toyCos">–</b><span>mean cosine between domain arrows</span></div>
+        </div>
+        <p class="note mnote">Real ReWARD embeddings (3D t-SNE), Dungeon held out (&#9734;). OFF: same setup trained without the direction loss. Drag to rotate.</p>
+      </article>
+
+      <article class="card mcard" id="mReward">
+        <div class="mhead"><span class="mnum">2</span><span class="eyebrow">Predict rewards</span></div>
+        <h3>Unlabeled instructions still get a reward</h3>
+        <p class="mtext">A reward decoder reads the embedding and predicts which property the instruction asks about and its target value. For an instruction with no label, that prediction becomes the RL reward: progress toward the predicted target at every step.</p>
+        <div class="mstage rp-stage" id="rpStage">
+          <div class="rp-err" id="rpErr" hidden>
+            <div class="re-head"><small>Decoder&rsquo;s target for a new-domain instruction</small></div>
+            <div class="re-q" id="reQ">&nbsp;</div>
+            <div class="re-line" aria-hidden="true">
+              <span class="re-tl" id="reTl"></span>
+              <span class="re-tr"><i class="re-gap" id="reGap"></i><em class="re-tgt" id="reTgt"></em><i class="re-pin" id="rePin"></i></span>
+              <span class="re-pl" id="rePl"></span>
+              <span class="re-ends"><span>0</span><span>50 tiles</span></span>
+            </div>
+            <div class="re-miss"><span id="reMiss"></span><button type="button" class="re-state" id="reState" aria-label="Toggle alignment">Alignment <b>ON</b></button></div>
+          </div>
+          <div class="rp-chain">
+            <div class="rp-node rp-in"><small>New domain · no reward label</small><span id="rpInstr">&nbsp;</span></div>
+            <i class="rp-link"></i>
+            <div class="rp-node rp-dec"><small>Encoder + reward decoder <span aria-hidden="true">❄️</span></small><span class="rp-out"><span>objective <span class="tx" data-texi="\hat{y}">ŷ</span> <b>path length</b></span><span>target <span class="tx" data-texi="\hat{v}">v̂</span> <b>predicted</b></span></span></div>
+          </div>
+          <div class="rp-play">
+            <div class="rp-lvl"><img id="rpImg" alt="ReWARD rollout on a held-out Dungeon map" width="384" height="384"><span class="rp-agent">RL generator <span aria-hidden="true">🔥</span></span></div>
+            <div class="rp-meter">
+              <div class="rp-mk">path length <span class="tx" data-texi="f(s_t)">f(s<sub>t</sub>)</span></div>
+              <div class="rp-val"><b id="rpVal">–</b><span id="rpR" class="rp-r"></span></div>
+              <div class="rp-track"><i id="rpFill"></i><em id="rpGoal"></em></div>
+              <div class="rp-scale"><span id="rpMin"></span><span id="rpGoalT"></span></div>
+              <div class="rp-node rp-rw"><small>Reward per step</small><span><span class="tx" data-texi="r_t = |\hat{v}-f(s_{t-1})| - |\hat{v}-f(s_t)|">r<sub>t</sub> = |v̂ − f(s<sub>t−1</sub>)| − |v̂ − f(s<sub>t</sub>)|</span></span></div>
+            </div>
+          </div>
+        </div>
+        <p class="note mnote">Top: selected examples on held-out Dungeon (aligned is closer for <span id="reFrac">61%</span> of instructions). Bottom: real ReWARD rollout.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== SCALING ===================== -->
+  <section id="scaling" class="reveal">
+    <div class="eyebrow">More unlabeled data &rarr; better policy</div>
+    <h2>Predicted rewards let RL use the unlabeled instructions</h2>
+    <p class="lede">VIPCGRL learns only from labeled instructions, so it stops at the few-shot mark. ReWARD keeps going: every unlabeled instruction added gets a predicted reward.</p>
+    <div class="card sc-card" id="scCard">
+      <div class="sc-legend">
+        <span><i class="sw vp"></i>VIPCGRL <em>stops: needs reward labels</em></span>
+        <span><i class="sw nd"></i>ReWARD without alignment <span>(<span class="tx" data-texi="-\mathcal{L}_{\mathrm{dir}}">−L<sub>dir</sub></span>)</span></span>
+        <span><i class="sw rw"></i>ReWARD</span>
+        <span><i class="sw lab"></i>labeled few-shot data</span>
+      </div>
+      <div class="sc-row" id="scRow"></div>
+      <p class="chart-foot">x: fraction of the held-out domain&rsquo;s data used (left of the wall: labeled; right: unlabeled, rewarded by ReWARD&rsquo;s predictions; x stretched in the labeled region, as in the paper). y: unseen-domain Progress, min&ndash;max rescaled per domain and task. Mean &plusmn; std over 5 seeds.</p>
+      <details class="res-details sc-details">
+        <summary>Full table: unseen-domain Progress (paper tables)</summary>
+        <div class="tbl-scroll"><table class="mini res-table sc-table" id="scTable"></table></div>
+        <p class="chart-foot" id="scTableNote" hidden>Values as reported in the paper: zero-shot from the appendix table, few-shot from the main results table (ReWARD also uses the unlabeled target instructions with predicted rewards). Mean ± std over 5 seeds; bold = best, underline = second; stars: significant improvement over VIPCGRL (paired one-sided t-test, * p&lt;0.05, ** p&lt;0.01, *** p&lt;0.001). — = not reported (VLM-RM has no zero-shot entry).</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== PAIRED ROLLOUTS ===================== -->
+  <section id="demo" class="reveal">
+    <div class="eyebrow">Paired rollouts</div>
+    <h2>Same start, different outcome</h2>
+    <p class="lede">The same instruction and the same initial map, given to VIPCGRL and to ReWARD on their held-out domain; each agent then edits the map for 1,536 steps. Below are examples selected from 2.08M paired rollouts.</p>
+    <noscript><p class="note">This section needs JavaScript.</p></noscript>
+    <div class="card fp-card js-only" id="fpCard">
+      <div class="fp-grid" id="fpGrid" role="list" aria-label="Paired rollouts"></div>
+      <div class="fp-foot">
+        <p class="chart-foot" id="fpFoot">Red box: where the agent is; it moves over the map and edits the tile it stands on. The number under each map is its final value of the feature the instruction asks for. These are selected examples: mostly pairs where ReWARD reaches the target, plus some where VIPCGRL does. Over all 2,080,000 pairs, ReWARD ends closer in 49.7%, they tie in 33.2%, and VIPCGRL ends closer in 17.1%.</p>
+        <button type="button" class="fp-next" id="fpNext">Next pairs &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PAPER ===================== -->
+  <section id="paper" class="reveal">
+    <div class="eyebrow">Paper</div>
+    <h2>Read the paper</h2>
+    <p class="lede">The seven main pages of the arXiv version (references omitted). Click any page to open the paper on <a href="https://arxiv.org/abs/2612.17732" target="_blank" rel="noopener">arXiv</a>.</p>
+    <div class="pp-strip" id="ppStrip">
+      <a class="pp" href="https://arxiv.org/abs/2612.17732" target="_blank" rel="noopener" aria-label="Page 1 (open the paper on arXiv)"><img src="static/paper/p1_sm.webp" width="482" height="623" loading="lazy" alt="Paper page 1"><span>1</span></a>
+      <a class="pp" href="https://arxiv.org/abs/2612.17732" target="_blank" rel="noopener" aria-label="Page 2 (open the paper on arXiv)"><img src="static/paper/p2_sm.webp" width="482" height="623" loading="lazy" alt="Paper page 2"><span>2</span></a>
+      <a class="pp" href="https://arxiv.org/abs/2612.17732" target="_blank" rel="noopener" aria-label="Page 3 (open the paper on arXiv)"><img src="static/paper/p3_sm.webp" width="482" height="623" loading="lazy" alt="Paper page 3"><span>3</span></a>
+      <a class="pp" href="https://arxiv.org/abs/2612.17732" target="_blank" rel="noopener" aria-label="Page 4 (open the paper on arXiv)"><img src="static/paper/p4_sm.webp" width="482" height="623" loading="lazy" alt="Paper page 4"><span>4</span></a>
+      <a class="pp" href="https://arxiv.org/abs/2612.17732" target="_blank" rel="noopener" aria-label="Page 5 (open the paper on arXiv)"><img src="static/paper/p5_sm.webp" width="482" height="623" loading="lazy" alt="Paper page 5"><span>5</span></a>
+      <a class="pp" href="https://arxiv.org/abs/2612.17732" target="_blank" rel="noopener" aria-label="Page 6 (open the paper on arXiv)"><img src="static/paper/p6_sm.webp" width="482" height="623" loading="lazy" alt="Paper page 6"><span>6</span></a>
+      <a class="pp" href="https://arxiv.org/abs/2612.17732" target="_blank" rel="noopener" aria-label="Page 7 (open the paper on arXiv)"><img src="static/paper/p7_sm.webp" width="482" height="623" loading="lazy" alt="Paper page 7"><span>7</span></a>
+    </div>
+  </section>
+
+  <!-- ===================== BIBTEX ===================== -->
+  <section id="bibtex" class="reveal">
+    <div class="eyebrow">Cite</div>
+    <h2>BibTeX</h2>
+<pre class="bib"><button class="copy" id="copyBib">Copy</button><code id="bibText">@article{baek2026reward,
+  title   = {ReWARD: Cross-Domain Reward Estimation with Aligned Representation
+             Directions for Level Generation via Reinforcement Learning},
+  author  = {Baek, In-Chang and Hwang, Geumhwan and Jiang, Zehua and
+             Togelius, Julian and Kim, KyungJoong},
+  journal = {arXiv preprint arXiv:2612.17732},
+  year    = {2026}
+}</code></pre>
+    <p class="note bib-note">arXiv preprint for now; this entry will be updated to the AAAI 2027 proceedings version once it is published.</p>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <p>© 2027 In-Chang Baek · Cognition &amp; Intelligence Lab, GIST</p>
+    <p class="foot-links"><a href="https://inchang.dev/" target="_blank" rel="noopener">inchang.dev</a><a href="https://github.com/bic4907" target="_blank" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=WlSkcAYAAAAJ" target="_blank" rel="noopener">Google Scholar</a></p>
+  </div>
+</footer>
+
+
+<script src="static/js/site.js?v=20261224a"></script>
+<script src="static/js/demo.js?v=20261224a"></script>
+</body>
+</html>

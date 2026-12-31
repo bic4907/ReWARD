@@ -1,0 +1,34 @@
+{
+ "note": "Selected held-out-dungeon instructions (task enum 1): decoder-predicted target, mean of 3 seeds at epoch 3000; on = trained with the direction loss (0.03), off = without. closer_frac = share of all 991 such instructions where the aligned prediction is closer.",
+ "game": "dungeon",
+ "enum": 1,
+ "n": 991,
+ "closer_frac": 0.612,
+ "mae": {
+  "on": 7.8,
+  "off": 8.08
+ },
+ "examples": [
+  {
+   "sid": 6499,
+   "text": "Within Dungeon, the dungeon’s paths are moderately condensed.",
+   "target": 30.0,
+   "on": 26.2,
+   "off": 21.3
+  },
+  {
+   "sid": 6867,
+   "text": "Within Dungeon, a tiny path runs through the map.",
+   "target": 12.0,
+   "on": 12.3,
+   "off": 8.0
+  },
+  {
+   "sid": 5929,
+   "text": "For a Dungeon map, the path is fairly limited.",
+   "target": 28.0,
+   "on": 23.9,
+   "off": 20.8
+  }
+ ]
+}

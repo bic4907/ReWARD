@@ -1,0 +1,36 @@
+program: train_reward.py
+project: aaai27_train_reward_fewshot
+method: grid
+metric:
+  goal: minimize
+  name: unseen/reg_unseen_overall
+parameters:
+  game:
+    value: 'all'
+  dataset_reward_enum:
+    values: [0, 1, 2, 3, 4]
+  seed:
+    values: [0, 1, 2, 3, 4]
+  n_envs:
+    value: 600
+  overwrite:
+    value: false
+  train_seen_ratio:
+    value: 1.0
+  dataset_unseen_ratio:
+    values: [0.03, 0.1, 0.2, 0.4, 0.6, 0.8]
+  encoder.ckpt_dir:
+    value: 'saves/predictive_reward'
+  encoder.ckpt_name:
+    values:
+      - "clipdec-game-all_unseen-dg_ur-0.03_exp-def_0"
+      - "clipdec-game-all_unseen-dg_ur-0.03_exp-def_dw-0p03_0"
+      - "clipdec-game-all_unseen-zd_ur-0.03_exp-def_0"
+      - "clipdec-game-all_unseen-zd_ur-0.03_exp-def_dw-0p03_0"
+  saves_dir:
+    value: 'saves/predictive_reward'
+command:
+  - ${interpreter}
+  - ${program}
+  - ${args_no_hyphens}
+

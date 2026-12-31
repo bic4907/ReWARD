@@ -1,0 +1,197 @@
+{
+ "domain": "Dungeon",
+ "instruction": "Playing Dungeon, the map has a moderately condensed path.",
+ "target": 30.0,
+ "frames": [
+  {
+   "src": "static/renders/method/rollout_00.webp",
+   "v": 23.0
+  },
+  {
+   "src": "static/renders/method/rollout_01.webp",
+   "v": 29.0
+  },
+  {
+   "src": "static/renders/method/rollout_02.webp",
+   "v": 25.0
+  },
+  {
+   "src": "static/renders/method/rollout_03.webp",
+   "v": 25.0
+  },
+  {
+   "src": "static/renders/method/rollout_04.webp",
+   "v": 25.0
+  },
+  {
+   "src": "static/renders/method/rollout_05.webp",
+   "v": 29.0
+  },
+  {
+   "src": "static/renders/method/rollout_06.webp",
+   "v": 25.0
+  },
+  {
+   "src": "static/renders/method/rollout_07.webp",
+   "v": 25.0
+  },
+  {
+   "src": "static/renders/method/rollout_08.webp",
+   "v": 28.0
+  },
+  {
+   "src": "static/renders/method/rollout_09.webp",
+   "v": 28.0
+  },
+  {
+   "src": "static/renders/method/rollout_10.webp",
+   "v": 28.0
+  },
+  {
+   "src": "static/renders/method/rollout_11.webp",
+   "v": 28.0
+  },
+  {
+   "src": "static/renders/method/rollout_12.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_13.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_14.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_15.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_16.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_17.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_18.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_19.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_20.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_21.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_22.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_23.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_24.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_25.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_26.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_27.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_28.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_29.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_30.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_31.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_32.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_33.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_34.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_35.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_36.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_37.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_38.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_39.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_40.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_41.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_42.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_43.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_44.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_45.webp",
+   "v": 30.0
+  },
+  {
+   "src": "static/renders/method/rollout_46.webp",
+   "v": 30.0
+  }
+ ],
+ "src": "demo_dungeon_re1_r535_s535000311",
+ "note": "ReWARD rollout keyframes on held-out Dungeon; src = collection pair id."
+}
